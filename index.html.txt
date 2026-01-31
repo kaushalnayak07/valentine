@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Valentine 💕</title>
+
+  <!-- CHANGE HER NAME HERE -->
+  <script>
+    const herName = "Khushi"; // ← replace with her name
+  </script>
+
+  <style>
+    body {
+      font-family: 'Comic Sans MS', cursive;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      height: 100vh;
+      margin: 0;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+    }
+
+    .buttons {
+      position: relative;
+      height: 200px;
+      margin-top: 30px;
+    }
+
+    button {
+      font-size: 1.2rem;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    #yes {
+      background-color: #ff2e63;
+      color: white;
+    }
+
+    #no {
+      background-color: white;
+      color: #ff2e63;
+      position: absolute;
+      left: 160px;
+      top: 0;
+    }
+
+    #final {
+      display: none;
+      font-size: 2.4rem;
+      padding: 20px;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 20px;
+      animation: float 5s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes float {
+      from {
+        transform: translateY(100vh);
+      }
+      to {
+        transform: translateY(-10vh);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="main">
+    <h1 id="question"></h1>
+
+    <div class="buttons">
+      <button id="yes">Yes 💖</button>
+      <button id="no">No 😅</button>
+    </div>
+  </div>
+
+  <div id="final"></div>
+
+  <!-- Background Music -->
+  <audio id="music" autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    // Insert her name
+    document.getElementById("question").innerText =
+      `Hey ${herName} 💕 Will you be my Valentine?`;
+
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const main = document.getElementById("main");
+    const final = document.getElementById("final");
+
+    let scale = 1;
+
+    // Evil floating + shrinking NO button
+    noBtn.addEventListener("mouseover", () => {
+      const x = Math.random() * (window.innerWidth - 120);
+      const y = Math.random() * (window.innerHeight - 120);
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+
+      scale -= 0.1;
+      if (scale > 0.4) {
+        noBtn.style.transform = `scale(${scale})`;
+      }
+    });
+
+    // YES button
+    yesBtn.addEventListener("click", () => {
+      main.style.display = "none";
+      final.style.display = "block";
+      final.innerHTML = `
+        💕 YAYYYYY!!! 💕<br><br>
+        ${herName}, you are officially my Valentine 🥰<br><br>
+        I can’t wait to make memories with you ❤️
+      `;
+      startHearts();
+    });
+
+    // Floating hearts animation
+    function startHearts() {
+      setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerText = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = Math.random() * 20 + 15 + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 5000);
+      }, 300);
+    }
+  </script>
+
+</body>
+</html>
